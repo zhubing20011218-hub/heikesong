@@ -1,0 +1,16 @@
+{
+ "messages": [
+  {
+   "message_id": "MSG-08",
+   "timestamp": "2030-03-07T11:00:00+08:00",
+   "platform": "聊天",
+   "conversation": "公司内部沟通",
+   "speaker": {
+    "name": "秦越",
+    "role": "甲方财务"
+   },
+   "content": "和领导确认过了，预付 60% 可以接受，按 V2 走。",
+   "attachments": []
+  }
+ ]
+}

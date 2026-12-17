@@ -1,0 +1,96 @@
+{
+ "messages": [
+  {
+   "message_id": "MSG-01",
+   "timestamp": "2030-03-04T10:05:00+08:00",
+   "platform": "聊天",
+   "conversation": "咖啡机租赁沟通",
+   "speaker": {
+    "name": "孟然",
+    "role": "乙方销售"
+   },
+   "content": "V1 发您了，10 台机器，年租金含税 20 万，租期一年。",
+   "attachments": [
+    {
+     "file_name": "C01_咖啡机租赁合同_V1.docx"
+    }
+   ]
+  },
+  {
+   "message_id": "MSG-02",
+   "timestamp": "2030-03-04T14:20:00+08:00",
+   "platform": "聊天",
+   "conversation": "咖啡机租赁沟通",
+   "speaker": {
+    "name": "苏乔",
+    "role": "甲方行政"
+   },
+   "content": "收到。机器坏了多久能来修？合同里写的 3 天太久了。",
+   "attachments": []
+  },
+  {
+   "message_id": "MSG-03",
+   "timestamp": "2030-03-04T14:32:00+08:00",
+   "platform": "聊天",
+   "conversation": "咖啡机租赁沟通",
+   "speaker": {
+    "name": "孟然",
+    "role": "乙方销售"
+   },
+   "content": "一般会尽快，具体时间我要问维修部门。维修是找外面的维修商做。",
+   "attachments": []
+  },
+  {
+   "message_id": "MSG-04",
+   "timestamp": "2030-03-06T09:35:00+08:00",
+   "platform": "聊天",
+   "conversation": "咖啡机租赁沟通",
+   "speaker": {
+    "name": "孟然",
+    "role": "乙方销售"
+   },
+   "content": "V2 发您了，预付款改成了 60%，其他没有变。设备清单还在整理。",
+   "attachments": [
+    {
+     "file_name": "C03_咖啡机租赁合同_V2.docx"
+    }
+   ]
+  },
+  {
+   "message_id": "MSG-05",
+   "timestamp": "2030-03-06T10:10:00+08:00",
+   "platform": "聊天",
+   "conversation": "公司内部沟通",
+   "speaker": {
+    "name": "苏乔",
+    "role": "甲方行政"
+   },
+   "content": "对方把预付款改成 60% 了，我跟他们说先看看。",
+   "attachments": []
+  },
+  {
+   "message_id": "MSG-06",
+   "timestamp": "2030-03-06T10:18:00+08:00",
+   "platform": "聊天",
+   "conversation": "公司内部沟通",
+   "speaker": {
+    "name": "秦越",
+    "role": "甲方财务"
+   },
+   "content": "60% 我没有同意，预算是按 30% 做的。",
+   "attachments": []
+  },
+  {
+   "message_id": "MSG-07",
+   "timestamp": "2030-03-06T10:25:00+08:00",
+   "platform": "聊天",
+   "conversation": "公司内部沟通",
+   "speaker": {
+    "name": "苏乔",
+    "role": "甲方行政"
+   },
+   "content": "维修我希望 24 小时内上门，这个还没有跟对方提。",
+   "attachments": []
+  }
+ ]
+}

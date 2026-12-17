@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合同起草台</title>
+<style>
+:root{--ink:#17202e;--indigo:#34519a;--seal:#b8302a;--amber:#8f5a0c;--jade:#276a52;--t2:#4f5a6a;--t3:#5b6676;--line:#d9dee6;--bg:#eef1f5;--indigo5:#e8edf8;--seal5:#fbe9e7;--amber5:#fbf1df;--jade5:#e3f1eb;--gray5:#eceff3;--song:"Songti SC","STSong","SimSun","Noto Serif SC",serif}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;flex-direction:column}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+header{background:var(--ink);color:#eef1f6;display:flex;align-items:center;gap:16px;padding:0 24px;height:56px;flex:none}
+header b{font:650 18px var(--song);white-space:nowrap}
+header .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b4bdcb}
+header select,header button{background:transparent;color:#eef1f6;border:1px solid #3a475c;border-radius:6px;height:32px;padding:0 12px}
+header select option{color:#17202e}
+nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 16px;flex:none;overflow-x:auto}
+nav button{border:0;background:none;height:44px;padding:0 12px;border-bottom:2px solid transparent;color:var(--t2);white-space:nowrap}
+nav button[aria-current=page]{border-color:var(--ink);color:var(--ink);font-weight:600}
+main{flex:1;min-height:0;overflow:auto;padding:24px}
+main.split{display:grid;grid-template-columns:220px minmax(0,1fr) 400px;padding:0;overflow:hidden}
+main.split>*{overflow:auto;padding:16px 24px}
+.side{padding:16px!important;border-right:1px solid var(--line);background:#f6f7f9}
+.insp{border-left:1px solid var(--line);background:#f6f7f9}
+h1{font:650 24px/1.4 var(--song);margin:0 0 16px}h2{font-size:16px;margin:24px 0 8px}h2:first-child{margin-top:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.big{font:650 24px/1.4 var(--song)}.mute{color:var(--t3);font-size:13px}
+.tag{display:inline-block;border-radius:99px;padding:0 8px;font-size:12px;line-height:20px;white-space:nowrap;background:var(--gray5);color:var(--t2)}
+.conflict{--c:var(--seal)}.missing{--c:var(--amber)}.our_proposal{--c:var(--indigo)}.confirmed{--c:var(--jade)}.uncontested,.absent{--c:#8a94a3}
+.tag.conflict,.tag.high,.tag.fail{background:var(--seal5);color:var(--seal)}.tag.missing,.tag.medium,.tag.warn{background:var(--amber5);color:var(--amber)}.tag.our_proposal{background:var(--indigo5);color:var(--indigo)}.tag.confirmed,.tag.pass{background:var(--jade5);color:var(--jade)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--t3);font-weight:500;white-space:nowrap}
+.clause{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--c);padding:8px 16px;margin:4px 0;font:15px/1.9 var(--song);border-radius:0 6px 6px 0}
+.clause:hover{background:#f6f7f9}.clause[aria-pressed=true]{background:var(--indigo5)}
+.clause small{display:flex;gap:8px;align-items:center;font:12px/1.6 "PingFang SC",sans-serif;color:var(--t3)}
+.br{color:var(--indigo);background:var(--indigo5);border-radius:3px}
+.paper{background:#fff;max-width:860px;margin:0 auto;padding:24px 32px!important;border:1px solid var(--line);border-radius:10px}
+.filter{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:6px 10px;border-radius:6px;text-align:left}
+.filter[aria-pressed=true]{background:var(--indigo5);color:var(--indigo);font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;height:32px;padding:0 16px}.btn.main{background:var(--indigo);border-color:var(--indigo);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.q{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}.q mark{background:#fff1b8}
+textarea,.pick{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff;margin:4px 0 8px}
+del{background:var(--seal5);color:var(--seal)}ins{background:var(--jade5);color:var(--jade);text-decoration:none}
+.review{position:sticky;bottom:-16px;background:#f6f7f9;border-top:1px solid var(--line);margin:16px -24px -16px;padding:12px 24px 16px}.review h2{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;font:15px/1.9 var(--song)}
+.bar{height:6px;background:var(--gray5);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--jade)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}details summary{cursor:pointer;color:var(--indigo)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .15s;pointer-events:none}#toast.on{opacity:1}
+@media(max-width:1100px){main.split{display:block;overflow:auto}main.split>*{overflow:visible}.cards,.two{grid-template-columns:1fr}.insp{border:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><b>合同起草台</b><span class="name" id="name"></span><span style="color:#b4bdcb;font-size:12px;white-space:nowrap">内部使用，不要发给对方</span><label>草稿 <select id="ver"></select></label></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+<script>
+const D = /*DATA*/null;
+const S = {v: D.versions.length - 1, view: "概览", filter: "全部", no: "", who: "对方"};
+const $ = s => document.querySelector(s);
+const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const seg = Object.fromEntries(D.segments.map(s => [s.id, s]));
+const LV = {high: "高", medium: "中", low: "低"}, CK = {pass: "通过", warn: "提醒", fail: "不通过"};
+const FILTERS = {"需处理": ["conflict", "missing"], "待对方确认": ["our_proposal"], "无争议": ["confirmed", "uncontested", "absent"], "全部": null};
+const con = () => D.versions[S.v];
+const clauses = () => con().sections.flatMap(s => s.clauses);
+const tag = s => `<span class="tag ${s}">${D.status[s]}</span>`;
+const KEY = "review:" + D.versions[0].title;
+let R = {};
+try { R = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) {}
+const rk = c => (S.v + 1) + "/" + c.no;
+const done = () => clauses().filter(c => R[rk(c)]?.ok).length;
+function toast(t) { const x = $("#toast"); x.textContent = t; x.className = "on"; setTimeout(() => x.className = "", 2500); }
+function brackets(t) { let o = "", d = 0; for (const ch of t) { if (ch === "【" && !d++) o += '<span class="br">'; o += e(ch); if (ch === "】" && d && !--d) o += "</span>"; } return o + (d ? "</span>" : ""); }
+function source(id, keys) {
+  const g = seg[id]; if (!g) return `<div class="q">${e(id)}</div>`;
+  let t = e(g.text);
+  for (const x of con().topics) if (keys.includes(x.key)) for (const q of x.evidence || []) if (q.id === id && q.quote) t = t.replace(e(q.quote), m => `<mark>${m}</mark>`);
+  return `<div class="q"><div class="mute">${e(id)} · ${e(g.time)} · ${e(g.who || g.title)}</div>${t}</div>`;
+}
+function order(c) {   // 有引用原话的排前面，同类里最新的排前面
+  const q = new Set(con().topics.filter(t => (c.topics || []).includes(t.key)).flatMap(t => (t.evidence || []).map(x => x.id)));
+  return [...(c.sources || [])].sort((a, b) => q.has(b) - q.has(a) || String(seg[b]?.time || "").localeCompare(seg[a]?.time || ""));
+}
+function law(x) { const l = D.laws[x]; return l ? `<details class="q"><summary>${x} ${e(l.law)}${e(l.article)} ${e(l.title)}</summary><p style="white-space:pre-line">${e(l.text)}</p><a href="${e(l.source_url)}" target="_blank" rel="noopener">官方原文</a></details>` : ""; }
+
+const V = {
+  "概览"() {
+    const c = con(), cs = clauses(), todo = cs.filter(x => FILTERS["需处理"].includes(x.status)), r = c.report;
+    const hi = (c.risks || []).filter(x => x.level === "high").length;
+    return `<h1>${e(c.title)}</h1><p>${e(c.summary)}</p>
+    <div class="cards">
+      <div class="card"><div class="mute">需要你处理</div><div class="big">${todo.length} 条</div><div class="mute">冲突 ${cs.filter(x => x.status === "conflict").length} · 待补 ${cs.filter(x => x.status === "missing").length} · 已复核 ${done()} / ${cs.length}</div><p><button class="btn main" data-go="谈判稿" data-filter="需处理">开始复核</button></p></div>
+      <div class="card"><div class="mute">对方当前合同</div><div class="big">${e(c.current_version || "—")}</div><div class="mute">${D.diffs.map(d => `${e(d.from)} → ${e(d.to)} 第 ${e(d.clause)} 条：${e(d.summary)}`).join("<br>") || "没有版本差异"}<br>高风险条款 ${hi} 处</div></div>
+      <div class="card"><div class="mute">还缺的和要确认的</div><div class="big">${(c.todos || []).length} 项</div><div class="mute">${["对方", "客户", "律师"].map(w => `找${w} ${(c.todos || []).filter(t => t.who === w).length}`).join(" · ")}<br>可靠性校验：${r.pass} 通过，${r.warn} 提醒，${r.fail} 不通过</div></div>
+    </div>
+    <h2>每个议题现在的状态</h2><table><tr><th>议题</th><th>状态</th><th>对方</th><th>我方</th><th>判断理由</th></tr>
+    ${c.topics.map(t => `<tr><td>${e(t.name)}${t.focus ? ' <span class="tag">客户关注</span>' : ""}</td><td>${tag(t.status)}</td><td>${e(t.theirs || "—")}</td><td>${e(t.ours || "—")}</td><td>${e(t.reason)}</td></tr>`).join("")}</table>`;
+  },
+  "谈判稿"() {
+    const f = FILTERS[S.filter], cs = clauses(), cur = cs.find(c => c.no === S.no), n = done();
+    const side = Object.keys(FILTERS).map(k => `<button class="filter" aria-pressed="${S.filter === k}" data-filter="${k}">${k}<span>${cs.filter(c => !FILTERS[k] || FILTERS[k].includes(c.status)).length}</span></button>`).join("");
+    const body = con().sections.map(s => { const x = s.clauses.filter(c => !f || f.includes(c.status)); return x.length ? `<h2>${e(s.no)}. ${e(s.title)}</h2>` + x.map(c => `<button class="clause ${c.status}" aria-pressed="${c.no === S.no}" data-no="${e(c.no)}"><b>${e(c.no)}</b>　${brackets(c.text)}<small>${tag(c.status)} 来源 ${(c.sources || []).length} · 法条 ${(c.laws || []).length}${R[rk(c)] ? (R[rk(c)].ok ? " · 已复核" : " · 需修改") : ""}</small></button>`).join("") : ""; }).join("");
+    let insp = `<h2>选一条条款</h2><p class="mute">这里会显示判断理由、材料原话和法条原文。快捷键：J 下一条，K 上一条。</p>`;
+    if (cur) {
+      const ts = con().topics.filter(t => (cur.topics || []).includes(t.key)), rv = R[rk(cur)] || {};
+      insp = `<h2>${e(cur.no)} ${tag(cur.status)}</h2>${ts.map(t => `<p><b>${e(t.name)}</b>：${e(t.reason)}</p>`).join("")}${cur.note ? `<p class="mute">给律师的提示：${e(cur.note)}</p>` : ""}
+      <h2>依据的材料 ${(cur.sources || []).length}</h2>${order(cur).map(i => source(i, cur.topics || [])).join("")}<h2>法条 ${(cur.laws || []).length}</h2>${(cur.laws || []).map(law).join("")}
+      <div class="review"><h2>复核</h2>${cur.status === "conflict" ? `<select class="pick" id="way"><option value="">选择处理方式（冲突条款必选）</option>${["坚持我方立场", "接受对方方案", "另行修改"].map(w => `<option ${rv.way === w ? "selected" : ""}>${w}</option>`).join("")}</select>` : ""}
+      <textarea id="why" rows="2" placeholder="${cur.status === "conflict" ? "写明理由（冲突条款必填）" : "意见（选填）"}">${e(rv.why || "")}</textarea><div class="row"><button class="btn" data-review="0">需修改</button><button class="btn main" data-review="1">通过</button></div></div>`;
+    }
+    return `<div class="side">${side}<p class="mute" style="margin-top:16px">已复核 ${n} / ${cs.length}</p><div class="bar"><i style="width:${cs.length ? n / cs.length * 100 : 0}%"></i></div><p><button class="btn" data-export="1">导出复核记录</button></p></div><div><div class="paper"><h1 style="text-align:center">${e(con().title)}</h1>${body}</div></div><div class="insp">${insp}</div>`;
+  },
+  "对方合同"() {
+    return `<h1>对方合同 ${e(con().current_version)}</h1><p>${D.diffs.map(d => `${e(d.from)} → ${e(d.to)}，第 ${e(d.clause)} 条：<b>${e(d.summary)}</b>`).join("；") || "没有版本差异"}</p>
+    <table><tr><th>条款</th><th>原文</th><th>风险</th><th>问题</th><th>我方建议</th><th>法条</th></tr>${(con().risks || []).map(r => `<tr><td>${e(r.source)}</td><td>${e(r.quote)}</td><td><span class="tag ${r.level}">${LV[r.level] || ""}</span></td><td>${e(r.issue)}</td><td>${e(r.suggestion)}</td><td>${(r.laws || []).map(x => `<span title="${e((D.laws[x] || {}).title)}">${x}</span>`).join(" ")}</td></tr>`).join("")}</table>`;
+  },
+  "待办"() {
+    const t = (con().todos || []).filter(x => x.who === S.who);
+    return `<div class="row" style="justify-content:space-between"><h1>待办</h1><button class="btn main" data-copy="1">复制催办消息</button></div><div class="row" style="margin-bottom:16px">${["对方", "客户", "律师"].map(w => `<button class="filter" style="width:auto;gap:8px" aria-pressed="${S.who === w}" data-who="${w}">找${w}<span>${(con().todos || []).filter(x => x.who === w).length}</span></button>`).join("")}</div>
+    <table><tr><th>事项</th><th>来源</th><th>关联条款</th></tr>${t.map(x => `<tr><td>${e(x.item)}</td><td>${e(x.source || "—")}</td><td>${e(x.clause || "—")}</td></tr>`).join("") || '<tr><td colspan="3">没有待办</td></tr>'}</table>`;
+  },
+  "版本变化"() {
+    const c = D.changes[S.v];
+    if (!c) return `<h1>版本变化</h1><div class="card">这是第 1 版，还没有变更。收到新材料后重新生成，这里会显示改了哪几条、因为哪份材料。</div>`;
+    return `<h1>第 ${S.v} 版 → 第 ${S.v + 1} 版</h1><p>起因：<b>${e(c.trigger)}</b>。${c.topics.length} 个议题变化，改了 ${c.clauses.length} 条，${c.kept} 条原样保留。</p>
+    ${c.topics.map(t => `<div class="card" style="margin-bottom:16px"><b>${e(t.name)}</b><br>${e(t.old)} → ${e(t.new)}<div class="mute">${e(t.reason)} 依据 ${e(t.sources)}</div></div>`).join("")}
+    ${c.clauses.map(x => `<div class="card" style="margin-bottom:16px"><b>第 ${e(x.no)} 条</b><div class="two"><div><span class="mute">修改前</span><br>${x.oldHtml || "无"}</div><div><span class="mute">修改后</span><br>${x.newHtml || "删除"}</div></div></div>`).join("")}`;
+  },
+  "校验"() {
+    const r = con().report;
+    return `<h1>可靠性校验</h1><p>这些检查由程序按固定规则完成，不靠大模型自己判断。${r.pass} 通过，${r.warn} 提醒，${r.fail} 不通过。</p><table>${r.checks.map(c => `<tr><td style="width:88px"><span class="tag ${c.status}">${CK[c.status]}</span></td><td><b>${e(c.name)}</b> <span class="mute">${e(c.detail)}</span>${c.items.map(i => `<div>· ${e(i)}</div>`).join("")}</td></tr>`).join("")}</table>`;
+  },
+};
+function draw() {
+  $("#name").textContent = con().title;
+  $("#ver").innerHTML = D.versions.map((v, i) => `<option value="${i}" ${i === S.v ? "selected" : ""}>第 ${i + 1} 版 · ${e(v.trigger.slice(0, 24))}</option>`).join("");
+  $("#nav").innerHTML = Object.keys(V).map(k => `<button data-go="${k}" ${k === S.view ? 'aria-current="page"' : ""}>${k}</button>`).join("");
+  const m = $("#main"), old = m.children[1]?.scrollTop, same = m.dataset.view === S.view;
+  m.className = S.view === "谈判稿" ? "split" : "";
+  m.innerHTML = V[S.view](); m.dataset.view = S.view;
+  if (same && S.view === "谈判稿" && old) m.children[1].scrollTop = old;
+}
+function step(d) { const f = FILTERS[S.filter], x = clauses().filter(c => !f || f.includes(c.status)); if (!x.length) return; const i = x.findIndex(c => c.no === S.no); S.no = x[Math.max(0, Math.min(x.length - 1, i + d))].no; draw(); document.querySelector(".clause[aria-pressed=true]")?.scrollIntoView({block: "center"}); }
+function copy(t) { (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast("已复制"), () => { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); toast("已复制"); }); }
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.filter) { S.filter = d.filter; S.no = ""; }
+  if (d.go) { S.view = d.go; if (d.filter) step(1); }
+  if (d.no) S.no = d.no;
+  if (d.who) S.who = d.who;
+  if (d.review) {
+    const c = clauses().find(x => x.no === S.no), why = $("#why").value.trim(), way = $("#way")?.value || "";
+    if (c.status === "conflict" && d.review === "1" && (!way || !why)) return toast("冲突条款要先选处理方式并写理由");
+    if (d.review === "0" && !why) return toast("请写明要改什么");
+    R[rk(c)] = {ok: d.review === "1", why, way}; try { localStorage.setItem(KEY, JSON.stringify(R)); } catch (_) {}
+    toast(`第 ${c.no} 条：${d.review === "1" ? "已通过" : "需修改"}`); return step(1);
+  }
+  if (d.copy) { const t = (con().todos || []).filter(x => x.who === S.who); return copy(`您好，关于《${con().title}》，还有以下事项需要${S.who === "律师" ? "处理" : "您确认或提供"}：\n${t.map((x, i) => `${i + 1}. ${x.item}`).join("\n")}\n收到后我们会更新合同文本，谢谢。`); }
+  if (d.export) { const rows = [["条款", "状态", "复核结果", "处理方式", "意见"], ...clauses().map(c => { const r = R[rk(c)]; return [c.no, D.status[c.status], r ? (r.ok ? "通过" : "需修改") : "未复核", r?.way || "", r?.why || ""]; })]; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n")], {type: "text/csv"})); a.download = `复核记录_第${S.v + 1}版.csv`; a.click(); return; }
+  draw();
+});
+$("#ver").addEventListener("change", ev => { S.v = +ev.target.value; S.no = ""; draw(); });
+document.addEventListener("keydown", ev => { if (S.view !== "谈判稿" || /TEXTAREA|SELECT|INPUT/.test(ev.target.tagName) || ev.metaKey || ev.ctrlKey) return; if (ev.key === "j") step(1); if (ev.key === "k") step(-1); });
+draw();
+</script>
+</body>
+</html>
